@@ -1,0 +1,43 @@
+{% if recibos %}
+<form hx-post="/posnet/vincular" hx-target="#resultado-vinculacion"
+      hx-confirm="¿Confirma vincular estos recibos al Pago Posnet #{{ id_posnet }}?">
+  <input type="hidden" name="id_posnet" value="{{ id_posnet }}" />
+  <h4 class="text-xs font-semibold uppercase text-slate-500 mb-2">
+    3. Recibos encontrados (IdTasaAnual: {{ id_tasa_anual }})
+  </h4>
+  <div class="overflow-x-auto border rounded-lg mb-3">
+    <table class="min-w-full text-xs text-left">
+      <thead class="bg-slate-50 text-slate-600 uppercase">
+        <tr>
+          <th class="px-3 py-2">IdRecibo</th>
+          <th class="px-3 py-2">IdLiquidacion</th>
+          <th class="px-3 py-2">Emisión</th>
+          <th class="px-3 py-2">Caja</th>
+          <th class="px-3 py-2">Importe</th>
+          <th class="px-3 py-2">Año</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y">
+        {% for rec in recibos %}
+        <tr>
+          <td class="px-3 py-2 font-mono">
+            <input type="hidden" name="ids_recibos" value="{{ rec.idrecibo }}" />
+            {{ rec.idrecibo }}
+          </td>
+          <td class="px-3 py-2">{{ rec.IdLiquidacion }}</td>
+          <td class="px-3 py-2">{{ rec.fechaemision }}</td>
+          <td class="px-3 py-2">{{ rec.IdCaja }}</td>
+          <td class="px-3 py-2 font-semibold">${{ rec.importe }}</td>
+          <td class="px-3 py-2">{{ rec.anio }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg">
+    Confirmar e Insertar PosnetPagoRecibo
+  </button>
+</form>
+{% else %}
+<p class="text-sm text-amber-700 bg-amber-50 p-3 rounded-lg">No existen recibos en TasaAnualRecibos para este registro.</p>
+{% endif %}

@@ -1,0 +1,25 @@
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+  <div class="flex items-center justify-between mb-4">
+    <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500">
+      2. Buscar Recibo (Tasa Anual)
+    </h3>
+    <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-semibold">
+      ID PosnetPago: {{ id_posnet }}
+    </span>
+  </div>
+
+  <form hx-post="/posnet/buscar-recibo" hx-target="#tabla-tasaanual" class="flex gap-3 items-end">
+    <input type="hidden" name="id_posnet" value="{{ id_posnet }}" />
+    <div class="flex-1 max-w-md">
+      <label class="block text-xs font-medium text-slate-600 mb-1">Código de Barra / N° Recibo (codbar43)</label>
+      <input type="text" name="codbar43" required autofocus class="w-full px-3 py-2 border rounded-lg text-sm" />
+    </div>
+    <button type="submit" class="px-5 py-2 bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium rounded-lg">
+      Buscar
+    </button>
+  </form>
+
+  <div id="tabla-tasaanual" class="mt-4"></div>
+  <div id="tabla-recibos" class="mt-4"></div>
+  <div id="resultado-vinculacion" class="mt-4"></div>
+</div>

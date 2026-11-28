@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Módulo Tesorería{% endblock %}</title>
+  <script src="/static/js/tailwindcss.js"></script>
+  <script src="/static/js/htmx.min.js"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex">
+  <aside class="w-64 bg-slate-900 text-slate-100 flex flex-col shrink-0 print:hidden">
+    <div class="p-5 border-b border-slate-800">
+      <h1 class="text-lg font-bold tracking-tight">Módulo Tesorería</h1>
+      <p class="text-xs text-slate-400 mt-1">Municipalidad de Formosa</p>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1">
+      <a href="/posnet"
+         class="block px-4 py-2.5 rounded-lg text-sm font-medium transition
+                {% if active_menu == 'posnet' %}bg-blue-600 text-white{% else %}text-slate-300 hover:bg-slate-800{% endif %}">
+        Pagos Posnet
+      </a>
+      <a href="/excel"
+         class="block px-4 py-2.5 rounded-lg text-sm font-medium transition
+                {% if active_menu == 'excel' %}bg-blue-600 text-white{% else %}text-slate-300 hover:bg-slate-800{% endif %}">
+        Pagos desde Excel
+      </a>
+      <a href="/liquidaciones"
+         class="block px-4 py-2.5 rounded-lg text-sm font-medium transition
+                {% if active_menu == 'liquidaciones' %}bg-blue-600 text-white{% else %}text-slate-300 hover:bg-slate-800{% endif %}">
+        Modificar Vencimientos
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-slate-800 text-xs text-slate-400">
+      <div class="font-semibold text-slate-200">{{ user.nombre }}</div>
+      <div>Operador N° {{ user.codusu }}</div>
+      <a href="/logout" class="inline-block mt-3 text-red-400 hover:text-red-300 font-medium">
+        Cerrar sesión
+      </a>
+    </div>
+  </aside>
+
+  <main class="flex-1 p-6 overflow-y-auto">
+    <div class="max-w-6xl mx-auto">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</body>
+</html>

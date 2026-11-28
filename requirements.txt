@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+itsdangerous
+sqlalchemy
+pyodbc
+pydantic-settings
+pandas
+openpyxl
+xlrd

@@ -1,0 +1,57 @@
+{% if error %}
+<div class="p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">{{ error }}</div>
+{% else %}
+<div class="space-y-4">
+  <div class="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-sm font-medium print:hidden">
+    Proceso finalizado para fecha {{ fecha_fmt }}. Registros cargados en MaratonPagos: {{ total_procesados }}.
+  </div>
+
+  {% if diferencias %}
+  <div class="bg-white rounded-xl shadow-sm border border-amber-200 p-5">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="text-base font-bold text-amber-800">
+        Diferencias detectadas ({{ diferencias|length }} registros sin cruce en Recibos)
+      </h3>
+      <button type="button" onclick="window.print()"
+              class="px-4 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs rounded-lg print:hidden">
+        Imprimir Diferencias
+      </button>
+    </div>
+    <div class="overflow-x-auto border rounded-lg">
+      <table class="min-w-full text-xs text-left">
+        <thead class="bg-slate-50 text-slate-600 uppercase">
+          <tr>
+            <th class="px-3 py-2">NroOrden</th>
+            <th class="px-3 py-2">Rubro</th>
+            <th class="px-3 py-2">PV</th>
+            <th class="px-3 py-2">Liquidación</th>
+            <th class="px-3 py-2">Importe</th>
+            <th class="px-3 py-2">PV Recibo</th>
+            <th class="px-3 py-2">Recibo</th>
+            <th class="px-3 py-2">Observ</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          {% for d in diferencias %}
+          <tr>
+            <td class="px-3 py-1.5">{{ d.nroorden }}</td>
+            <td class="px-3 py-1.5">{{ d.rubro }}</td>
+            <td class="px-3 py-1.5">{{ d.pv }}</td>
+            <td class="px-3 py-1.5">{{ d.liquidacion }}</td>
+            <td class="px-3 py-1.5">{{ d.importe }}</td>
+            <td class="px-3 py-1.5">{{ d.pvrecibo }}</td>
+            <td class="px-3 py-1.5">{{ d.recibo }}</td>
+            <td class="px-3 py-1.5">{{ d.observ }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% else %}
+  <div class="p-4 bg-blue-50 border border-blue-200 text-blue-800 rounded-lg text-sm">
+    Sin diferencias: todos los registros cruzaron correctamente contra la tabla Recibos.
+  </div>
+  {% endif %}
+</div>
+{% endif %}

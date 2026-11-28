@@ -1,0 +1,39 @@
+{% if registros %}
+<div class="overflow-x-auto border rounded-lg">
+  <table class="min-w-full text-xs text-left">
+    <thead class="bg-slate-50 text-slate-600 uppercase">
+      <tr>
+        <th class="px-3 py-2">ID</th>
+        <th class="px-3 py-2">Contribuyente</th>
+        <th class="px-3 py-2">Partida</th>
+        <th class="px-3 py-2">DNI</th>
+        <th class="px-3 py-2">Monto 1V</th>
+        <th class="px-3 py-2">Vto 1V</th>
+        <th class="px-3 py-2">Acción</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y">
+      {% for r in registros %}
+      <tr class="hover:bg-blue-50">
+        <td class="px-3 py-2 font-mono">{{ r.idregistro }}</td>
+        <td class="px-3 py-2">{{ r.nomraz }}</td>
+        <td class="px-3 py-2">{{ r.partida }}</td>
+        <td class="px-3 py-2">{{ r.nro_doc }}</td>
+        <td class="px-3 py-2 font-semibold">${{ r.monto1v }}</td>
+        <td class="px-3 py-2">{{ r.primerv }}</td>
+        <td class="px-3 py-2">
+          <button type="button"
+                  hx-get="/posnet/recibos-detalle?id_posnet={{ id_posnet }}&id_tasa_anual={{ r.idregistro }}"
+                  hx-target="#tabla-recibos"
+                  class="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs">
+            Ver Recibos
+          </button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-sm text-amber-700 bg-amber-50 p-3 rounded-lg">No se encontraron registros para ese código.</p>
+{% endif %}

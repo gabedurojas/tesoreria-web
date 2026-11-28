@@ -1,0 +1,46 @@
+{% if registros %}
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+  <table class="min-w-full text-xs text-left">
+    <thead class="bg-slate-50 text-slate-600 uppercase">
+      <tr>
+        <th class="px-3 py-2">ID</th>
+        <th class="px-3 py-2">N° Liq.</th>
+        <th class="px-3 py-2">Contribuyente</th>
+        <th class="px-3 py-2">Partida</th>
+        <th class="px-3 py-2">Importe 1V</th>
+        <th class="px-3 py-2">Vto Actual</th>
+        <th class="px-3 py-2">Nuevo Vencimiento</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y">
+      {% for r in registros %}
+      <tr class="hover:bg-slate-50">
+        <td class="px-3 py-2 font-mono">{{ r.idregistro }}</td>
+        <td class="px-3 py-2 font-mono">{{ r.codbar43 }}</td>
+        <td class="px-3 py-2">{{ r.nomraz }}</td>
+        <td class="px-3 py-2">{{ r.partida }}</td>
+        <td class="px-3 py-2 font-semibold">${{ r.monto1v }}</td>
+        <td class="px-3 py-2">{{ r.primerv }}</td>
+        <td class="px-3 py-2">
+          <form hx-post="/liquidaciones/actualizar" hx-target="#mensaje-update"
+                hx-confirm="¿Confirma modificar el vencimiento de la liquidación #{{ r.idregistro }}?"
+                class="flex items-center gap-2">
+            <input type="hidden" name="idregistro" value="{{ r.idregistro }}" />
+            <input type="date" name="nueva_fecha" value="{{ hoy }}" required
+                   class="px-2 py-1 border rounded text-xs" />
+            <button type="submit"
+                    class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-medium">
+              Actualizar
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="p-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg text-sm">
+  No se encontraron liquidaciones con ese criterio.
+</div>
+{% endif %}

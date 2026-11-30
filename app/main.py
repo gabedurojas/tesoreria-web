@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.core.config import settings
-from app.routers import auth, posnet, excel, liquidaciones
+from app.routers import auth, excel, liquidaciones, posnet, reimpresion_liquidaciones
 
 app = FastAPI(title="Módulo Tesorería - Municipalidad")
 
@@ -20,6 +20,8 @@ app.include_router(auth.router)
 app.include_router(posnet.router)
 app.include_router(excel.router)
 app.include_router(liquidaciones.router)
+app.include_router(reimpresion_liquidaciones.router)
+app.include_router(reimpresion_liquidaciones.view_router)
 
 
 @app.get("/")

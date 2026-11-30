@@ -30,6 +30,11 @@
                 {% if active_menu == 'liquidaciones' %}bg-blue-600 text-white{% else %}text-slate-300 hover:bg-slate-800{% endif %}">
         Modificar Vencimientos
       </a>
+      <a href="/reimpresion"
+         class="block px-4 py-2.5 rounded-lg text-sm font-medium transition
+                {% if active_menu == 'reimpresion' %}bg-blue-600 text-white{% else %}text-slate-300 hover:bg-slate-800{% endif %}">
+        Reimpresion de Liquidaciones
+      </a>
     </nav>
 
     <div class="p-4 border-t border-slate-800 text-xs text-slate-400">
@@ -41,7 +46,8 @@
     </div>
   </aside>
 
-  <main class="flex-1 p-6 overflow-y-auto">
+  <main class="flex-1 p-6 overflow-y-auto bg-cover bg-center bg-no-repeat bg-fixed"
+        style="background-image: linear-gradient(rgba(241, 245, 249, 0.86), rgba(241, 245, 249, 0.86)), url('/assets/img/Munilg.jpg');">
     <div class="max-w-6xl mx-auto">
       {% block content %}{% endblock %}
     </div>

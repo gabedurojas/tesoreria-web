@@ -45,7 +45,7 @@ def procesar_pagos_excel(db: Session, filas: list[dict], fecha_pago_ddmmyyyy: st
         #"""),
         filas,
     )
-    cargados = db.execute(text("SELECT cantidad FROM [dbo].[FN_CantidadMaratonPagos] ()")).scalar()
+    cargados = db.execute(text("SELECT cantidad FROM [dbo].[FN_CantidadMaratonPagos]()")).scalar()
     #cargados = db.execute(text("SELECT COUNT(*) FROM [dbo].[MaratonPagos]")).scalar()
     if cargados != len(filas):
         db.rollback()
@@ -59,7 +59,7 @@ def procesar_pagos_excel(db: Session, filas: list[dict], fecha_pago_ddmmyyyy: st
 
     diferencias = db.execute(
         text ("""
-             SELECT nroorden,rubro,pv,Liquidacion,importe,pvrecibo,recibo,observ FROM [dbo].[FN_ObtenerMaratonPagosSinRecibo] ()
+            SELECT nroorden,rubro,pv,Liquidacion,importe,pvrecibo,recibo,observ FROM [dbo].[FN_ObtenerMaratonPagosSinRecibo]()
         """)
         #text("""
            

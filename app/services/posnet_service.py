@@ -5,10 +5,10 @@ from app.schemas import PosnetPagoCreate
 
 def obtener_combos_posnet(db: Session):
     tarjetas = db.execute(
-        text("SELECT IdTarjeta, Descripcion FROM Posnet_Tarjetas WHERE Deshabilitada = 0 ORDER BY IdTarjeta")
+        text("SELECT IdTarjeta, Descripcion FROM [dbo].[FN_Posnet_TarjetasActivas]() ORDER BY IdTarjeta")
     ).mappings().all()
     terminales = db.execute(
-        text("SELECT IdTerminal FROM Posnet_Terminales WHERE Deshabilitado = 0 ORDER BY 1 ASC")
+        text("SELECT IdTerminal FROM [dbo].[FN_Posnet_TerminalesActivas]() ORDER BY 1 ASC")
     ).scalars().all()
     return tarjetas, terminales
 
@@ -27,11 +27,20 @@ def buscar_tasa_anual(db: Session, codbar43: str):
         text("""
             SELECT idregistro, cuim, partida, nro_doc, nomraz, monto1v, primerv,
                    codbar43, puntov, idrubro, codigoobjeto, SubRubro
-            FROM tasaanual
-            WHERE codbar43 = :codbar43
+            FROM [dbo].[FN_TasaAnualPorCodBar](:codbar43)
         """),
         {"codbar43": codbar43.strip()},
     ).mappings().all()
+
+    #return db.execute(
+    #    text("""
+    #        SELECT idregistro, cuim, partida, nro_doc, nomraz, monto1v, primerv,
+    #               codbar43, puntov, idrubro, codigoobjeto, SubRubro
+    #        FROM tasaanual
+    #        WHERE codbar43 = :codbar43
+    #    """),
+    #    {"codbar43": codbar43.strip()},
+    #).mappings().all()
 
 
 def buscar_tasa_anual_recibos(db: Session, id_tasa_anual: int):
@@ -39,11 +48,20 @@ def buscar_tasa_anual_recibos(db: Session, id_tasa_anual: int):
         text("""
             SELECT idrecibo, IdLiquidacion, IdTasaAnual, fechaemision,
                    IdCaja, IdCajero, importe, anio, puntov
-            FROM TasaAnualRecibos
-            WHERE IdTasaAnual = :id_tasa
+            FROM [dbo].[FN_TasaAnualRecibosPorIdTasa](:id_tasa)
         """),
         {"id_tasa": id_tasa_anual},
     ).mappings().all()
+
+    #return db.execute(
+    #    text("""
+    #        SELECT idrecibo, IdLiquidacion, IdTasaAnual, fechaemision,
+    #                IdCaja, IdCajero, importe, anio, puntov
+    #        FROM TasaAnualRecibos
+    #        WHERE IdTasaAnual = :id_tasa
+    #    """),
+    #    {"id_tasa": id_tasa_anual},
+    #).mappings().all()
 
 
 def vincular_posnet_recibos(db: Session, id_posnet_pago: int, ids_recibos: list[str]):

@@ -21,7 +21,6 @@ app.include_router(posnet.router)
 app.include_router(excel.router)
 app.include_router(liquidaciones.router)
 app.include_router(reimpresion_liquidaciones.router)
-app.include_router(reimpresion_liquidaciones.view_router)
 
 
 @app.get("/")
